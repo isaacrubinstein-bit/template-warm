@@ -1,0 +1,37 @@
+---
+import { siteConfig } from "../config/site";
+const { business } = siteConfig;
+---
+
+<header class="pt-6 pb-4">
+  <div class="max-w-[1180px] mx-auto px-6 lg:px-8">
+    <div class="flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-3">
+        <!-- Circular badge mark -->
+        <div class="relative w-12 h-12 shrink-0">
+          <svg viewBox="0 0 48 48" class="w-full h-full">
+            <circle cx="24" cy="24" r="22" fill="none" stroke="#C2552D" stroke-width="1.5" />
+            <circle cx="24" cy="24" r="18" fill="none" stroke="#C2552D" stroke-width="0.5" />
+            <text x="24" y="30" text-anchor="middle" font-family="DM Serif Display, serif" font-size="22" fill="#C2552D">R</text>
+          </svg>
+        </div>
+        <div>
+          <div class="display text-2xl leading-none">{business.shortName ?? business.name}</div>
+          <div class="stamp mt-1">Est. {business.established} · Stoughton, WI</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-[15px]">
+        <a href="#menu" class="hover:text-[color:var(--color-terra)]">Menu</a>
+        <a href="#story" class="hover:text-[color:var(--color-terra)]">Our story</a>
+        <a href="#visit" class="hover:text-[color:var(--color-terra)]">Visit</a>
+        <a
+          href={`tel:${business.phoneRaw}`}
+          class="inline-flex items-center gap-2 text-sm font-semibold text-[color:var(--color-ink)] bg-[color:var(--color-mustard)] hover:bg-[color:var(--color-terra)] hover:text-[color:var(--color-paper)] px-4 py-2 rounded-full transition-colors"
+        >
+          {business.phone}
+        </a>
+      </nav>
+    </div>
+  </div>
+</header>

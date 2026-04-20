@@ -1,0 +1,33 @@
+---
+import { siteConfig } from "../config/site";
+const { reviews } = siteConfig;
+---
+
+<section class="py-20 lg:py-28">
+  <div class="max-w-[1180px] mx-auto px-6 lg:px-8">
+    <div class="text-center max-w-xl mx-auto mb-14">
+      <div class="hand text-[color:var(--color-terra)] text-3xl mb-2 -rotate-2 inline-block">what folks say</div>
+      <h2 class="display text-[40px] sm:text-[48px] lg:text-[56px] leading-[1.05]">
+        The regulars say it best.
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {reviews.map((review, i) => {
+        const rotations = ["-rotate-[0.75deg]", "rotate-[1deg]", "-rotate-[0.5deg]"];
+        return (
+          <figure class={`${rotations[i % 3]} bg-[color:var(--color-paper-deep)] border-2 border-[color:var(--color-ink)] rounded-sm p-7 shadow-[4px_4px_0_0_rgba(43,26,16,0.12)] flex flex-col`}>
+            <div class="stamp mb-4">★★★★★ · Google</div>
+            <blockquote class="text-[16px] leading-[1.7] text-[color:var(--color-ink)] mb-6 flex-grow">
+              "{review.text}"
+            </blockquote>
+            <figcaption class="border-t border-dashed border-[color:var(--color-ink)]/30 pt-4">
+              <div class="display text-[20px] leading-tight">{review.name}</div>
+              <div class="hand text-[color:var(--color-terra)] text-lg mt-1">{review.note}</div>
+            </figcaption>
+          </figure>
+        );
+      })}
+    </div>
+  </div>
+</section>

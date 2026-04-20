@@ -1,0 +1,58 @@
+---
+import { siteConfig } from "../config/site";
+const { hero, business } = siteConfig;
+---
+
+<section class="pt-6 pb-16 lg:pb-24">
+  <div class="max-w-[1180px] mx-auto px-6 lg:px-8">
+    <div class="grid grid-cols-12 gap-6 lg:gap-10 items-end">
+      <div class="col-span-12 lg:col-span-8">
+        <div class="hand text-[color:var(--color-terra)] text-3xl lg:text-4xl mb-5 -rotate-1 inline-block">
+          {hero.handwritten}
+        </div>
+
+        <h1 class="display text-[48px] sm:text-[72px] lg:text-[104px] leading-[0.95] max-w-[15ch]">
+          {hero.headline}
+        </h1>
+
+        <p class="mt-8 text-[17px] lg:text-[18px] leading-[1.7] text-[color:var(--color-ink-soft)] max-w-[58ch]">
+          {hero.body}
+        </p>
+
+        <div class="mt-10 flex flex-wrap gap-4">
+          <a
+            href="#menu"
+            class="inline-flex items-center gap-3 px-6 py-3.5 bg-[color:var(--color-terra)] text-[color:var(--color-paper)] font-semibold rounded-full hover:bg-[color:var(--color-ink)] transition-colors"
+          >
+            {hero.primaryCta}
+            <span aria-hidden="true">→</span>
+          </a>
+          <a
+            href={`tel:${business.phoneRaw}`}
+            class="inline-flex items-center gap-3 px-6 py-3.5 border-2 border-[color:var(--color-ink)] text-[color:var(--color-ink)] font-semibold rounded-full hover:bg-[color:var(--color-ink)] hover:text-[color:var(--color-paper)] transition-colors"
+          >
+            {hero.secondaryCta}
+          </a>
+        </div>
+      </div>
+
+      <!-- Hand-drawn feeling stamp card -->
+      <aside class="col-span-12 lg:col-span-4 lg:pl-8">
+        <div class="relative bg-[color:var(--color-paper-deep)] border-2 border-[color:var(--color-ink)] rounded-[2px] p-6 rotate-[1.5deg] shadow-[4px_4px_0_0_rgba(43,26,16,0.15)]">
+          <div class="stamp mb-3">Open now</div>
+          <div class="display text-2xl mb-2 leading-tight">We're here.</div>
+          <p class="text-sm text-[color:var(--color-ink-soft)] leading-relaxed mb-4">
+            The oven's been on since 4:45 a.m. There's probably a tray of cardamom buns out in the case right now.
+          </p>
+          <div class="flex items-center gap-2 text-sm">
+            <span class="relative flex h-2.5 w-2.5 shrink-0">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[color:var(--color-forest)] opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[color:var(--color-forest)]"></span>
+            </span>
+            <span class="font-semibold">Tue – Fri · 6:30am – 2pm</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

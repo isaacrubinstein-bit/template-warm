@@ -1,0 +1,52 @@
+---
+import { siteConfig } from "../config/site";
+const { menu } = siteConfig;
+---
+
+<section id="menu" class="py-20 lg:py-28 border-t-2 border-[color:var(--color-ink)] bg-[color:var(--color-paper-deep)]/60">
+  <div class="max-w-[1180px] mx-auto px-6 lg:px-8">
+    <div class="mb-14 text-center max-w-2xl mx-auto">
+      <div class="hand text-[color:var(--color-terra)] text-2xl mb-2">today's menu</div>
+      <h2 class="display text-[40px] sm:text-[52px] lg:text-[64px] leading-[1.02]">
+        Everything's made here. Every day.
+      </h2>
+      <p class="mt-5 text-[color:var(--color-ink-soft)] leading-relaxed">
+        The menu shifts with seasons and whatever the mill has that week. Whole cakes and special orders — call us a day ahead.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-14">
+      {menu.map((section, i) => (
+        <div class={`${i === 1 ? "md:mt-10" : ""}`}>
+          <!-- decorative chalkboard card -->
+          <div class="relative">
+            <div class="absolute -top-3 left-4 bg-[color:var(--color-terra)] text-[color:var(--color-paper)] stamp !text-white px-3 py-1 rounded-sm">
+              {String(i + 1).padStart(2, "0")} · {section.category}
+            </div>
+            <div class="border-2 border-[color:var(--color-ink)] rounded-sm bg-[color:var(--color-paper)] pt-8 px-6 pb-6 shadow-[3px_3px_0_0_rgba(43,26,16,0.12)]">
+              <ul class="divide-y divide-dashed divide-[color:var(--color-ink)]/25">
+                {section.items.map((item) => (
+                  <li class="py-3 flex items-baseline gap-3">
+                    <div class="flex-grow">
+                      <div class="display text-[20px] leading-tight">{item.name}</div>
+                      {item.detail && (
+                        <div class="text-sm text-[color:var(--color-ink-mute)] italic mt-0.5">{item.detail}</div>
+                      )}
+                    </div>
+                    {item.price && (
+                      <div class="font-semibold text-[color:var(--color-terra)] tabular-nums">{item.price}</div>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <p class="text-center mt-12 hand text-xl text-[color:var(--color-ink-mute)]">
+      & whatever else Anders is feeling that morning.
+    </p>
+  </div>
+</section>
